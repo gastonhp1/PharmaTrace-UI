@@ -11,6 +11,7 @@ import NoteAddIcon from "@mui/icons-material/NoteAddOutlined";
 import LocalShippingIcon from "@mui/icons-material/LocalShippingOutlined";
 import AcUnitIcon from "@mui/icons-material/AcUnit";
 import NotificationsIcon from "@mui/icons-material/NotificationsNoneOutlined";
+import QrCodeScannerIcon from "@mui/icons-material/QrCodeScanner";
 import { checkApi, API_URL } from "../api.js";
 import { useHasApiKey } from "../apiKey.js";
 import { useCatalog } from "../hooks/useCatalog.js";
@@ -24,6 +25,7 @@ const NAV = [
     { to: "/cargo", label: "Cargamentos", icon: LocalShippingIcon },
     { to: "/coldchain", label: "Cadena de frío", icon: AcUnitIcon },
     { to: "/notifications", label: "Avisos", icon: NotificationsIcon },
+    { to: "/verificar", label: "Verificar (pacientes)", icon: QrCodeScannerIcon },
 ];
 
 const HEALTH = {
