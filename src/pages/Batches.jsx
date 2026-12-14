@@ -5,7 +5,7 @@ import FilterListIcon from "@mui/icons-material/FilterList";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 import * as api from "../api.js";
 import { useAction } from "../hooks/useAction.js";
-import { daysToExpiry, formatDate, formatDateTime, formatExpiryShort, formatUnits, hasQuantity, indexLetter, matchesBatch, orgLabel, shortHash, whereIs } from "../domain.js";
+import { daysToExpiry, formatDate, formatDateTime, formatExpiryShort, formatUnits, gs1Text, hasQuantity, indexLetter, matchesBatch, orgLabel, shortHash, validGtin, whereIs } from "../domain.js";
 import PageHeader from "../components/PageHeader.jsx";
 import ErrorAlert from "../components/ErrorAlert.jsx";
 import StateChip from "../components/StateChip.jsx";
@@ -167,6 +167,22 @@ function BatchMonograph({ batchId }) {
                         <Datum label="En custodia de">{orgLabel(batch.owner)}</Datum>
                         <Datum label="Ubicación">{whereIs(batch)}</Datum>
                         <Datum label="Vencimiento">{formatDate(batch.expiryDate)}</Datum>
+                        <Datum label="Verificación del paciente">
+                            {validGtin(batch.gtin) ? (
+                                <>
+                                    <Link component={RouterLink} to={`/verificar?code=${encodeURIComponent(gs1Text(batch))}`} underline="hover">
+                                        Ver como paciente
+                                    </Link>
+                                    <Typography variant="caption" color="text.secondary" sx={{ display: "block" }}>
+                                        Lo que ve quien escanea una caja de este lote. Responde por todo el lote {batch.lot}, no por este ID.
+                                    </Typography>
+                                </>
+                            ) : (
+                                <Typography component="span" color="text.secondary">
+                                    El GTIN {batch.gtin} no tiene un dígito verificador válido: un paciente no puede verificarlo.
+                                </Typography>
+                            )}
+                        </Datum>
                         <Datum label="Cargamento">
                             {batch.cargo ? (
                                 <Link component={RouterLink} to={`/cargo/${encodeURIComponent(batch.cargo)}`} underline="hover">

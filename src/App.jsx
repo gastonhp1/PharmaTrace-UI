@@ -10,6 +10,7 @@ import Cargo from "./pages/Cargo.jsx";
 import ColdChain from "./pages/ColdChain.jsx";
 import Notifications from "./pages/Notifications.jsx";
 import NotFound from "./pages/NotFound.jsx";
+import Verify from "./pages/Verify.jsx";
 
 export default function App() {
     const prefersDark = useMediaQuery("(prefers-color-scheme: dark)");
@@ -20,6 +21,8 @@ export default function App() {
             <CssBaseline />
             <BrowserRouter future={{ v7_startTransition: true, v7_relativeSplatPath: true }}>
                 <Routes>
+                    {/* Pública, para el paciente: fuera del layout de operación (sin menú ni clave). */}
+                    <Route path="verificar" element={<Verify />} />
                     <Route element={<Layout />}>
                         <Route index element={<Dashboard />} />
                         <Route path="batches/:batchId?" element={<Batches />} />

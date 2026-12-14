@@ -112,6 +112,21 @@ export const recallBatch = ({ batchId, reason }) => post(`/api/batches/${enc(bat
 // El regulador levanta una cuarentena por cadena de frío.
 export const releaseBatch = ({ batchId, reason }) => post(`/api/batches/${enc(batchId)}/release`, { reason });
 
+// ---- Verificación pública (para el paciente, sin clave) -------------------------------------------
+// { code } con lo que leyó el escáner (DataMatrix GS1, texto (01)… o URL de GS1 Digital Link), o
+// { gtin, lot, expiry? } tipeados. -> { status, code, headline, advice, product, lot, expiryDate,
+// manufacturer, parts, checks: [{ id, result, text }], shipments: [{ from, to, monitored, verdict }], scanned }
+export const verifyMedicine = ({ code, gtin, lot, expiry } = {}) => {
+    const query = new URLSearchParams();
+    if (code !== undefined) query.set("code", code);
+    else {
+        query.set("gtin", gtin ?? "");
+        query.set("lot", lot ?? "");
+        if (expiry) query.set("expiry", expiry);
+    }
+    return request(`/api/verify?${query}`);
+};
+
 // ---- Avisos (eventos del chaincode que alguien tiene que atender) -------------------------------
 // -> [{ id, block, event, severity, orgs[], batchIds[], cargoId?, reason?, from?, message, at }], los más nuevos primero
 export const getNotifications = ({ org, severity, limit = 100 } = {}) => {

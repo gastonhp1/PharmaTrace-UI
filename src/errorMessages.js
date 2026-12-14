@@ -23,6 +23,13 @@ const state = (s) => STATE[s] ?? s;
 
 // [patrón, (…grupos) => mensaje]. El orden importa: primero lo más específico.
 const RULES = [
+    // ---- verificación pública
+    [/^Unreadable code: (.*)$/, () => "No pudimos leer ese código. Probá de nuevo con buena luz, o cargá los datos a mano."],
+    [/^Too many verifications, try again in a minute$/, () => "Hiciste muchas consultas seguidas. Esperá un minuto y probá de nuevo."],
+    [/^gtin has to be a valid GTIN.*$/, () => "El GTIN no es válido: son 8, 12, 13 o 14 dígitos y el último es el dígito verificador. Revisá que esté bien copiado."],
+    [/^lot is required$/, () => "Falta el número de lote."],
+    [/^expiry has to be YYYY-MM-DD$/, () => "La fecha de vencimiento no es válida."],
+
     // ---- lotes
     [/^batch (.+) does not exist$/, (id) => `El lote ${id} no existe.`],
     [/^batch (.+) already exists$/, (id) => `Ya existe un lote con el ID ${id}.`],
