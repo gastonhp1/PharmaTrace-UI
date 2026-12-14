@@ -193,6 +193,22 @@ export function daysToExpiry(iso) {
 export const shortHash = (hash, n = 8) => (hash && hash.length > n * 2 ? `${hash.slice(0, n)}…${hash.slice(-4)}` : hash || "—");
 
 export const GTIN_RE = /^\d{8,14}$/;
+
+// GTIN válido con su dígito verificador (GS1: pesos 3 y 1 desde la derecha). /api/verify lo exige;
+// el chaincode no, así que puede haber lotes registrados con un GTIN que no verifica.
+export function validGtin(gtin) {
+    if (!/^(\d{8}|\d{12}|\d{13}|\d{14})$/.test(gtin || "")) return false;
+    const digits = gtin.split("").map(Number);
+    const check = digits.pop();
+    const sum = digits.reverse().reduce((acc, d, i) => acc + d * (i % 2 === 0 ? 3 : 1), 0);
+    return (10 - (sum % 10)) % 10 === check;
+}
+
+// Lo que leería el escáner del paciente en la caja de este lote, como texto GS1 (01)…(17)…(10)…
+export function gs1Text({ gtin, expiryDate, lot }) {
+    const exp = /^(\d{2})(\d{2})-(\d{2})-(\d{2})$/.exec(expiryDate || "");
+    return `(01)${String(gtin).padStart(14, "0")}${exp ? `(17)${exp[2]}${exp[3]}${exp[4]}` : ""}(10)${lot}`;
+}
 export const PRICE_RE = /^\d+(\.\d{1,4})?$/;
 export const CURRENCY_RE = /^[A-Z]{3}$/;
 

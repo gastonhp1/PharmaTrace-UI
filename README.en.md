@@ -20,7 +20,7 @@ regulator).
 | Cargoes | `/cargo/:cargoId?` | Group several batches into a cargo, dispatch, receive or dissolve it |
 | Cold chain | `/coldchain/:cargoId?` | IoT case verdict, last reading, events and a Merkle proof for each reading; operator setup |
 | Notices | `/notifications` | What each org has to act on: recalls, a broken cold chain, batches in quarantine, shipments on their way. Filters by organization and by critical, and refreshes every 15 s |
-| Verify | `/verificar` | **Public, for patients.** Scans the box's DataMatrix with the camera (or takes GTIN and lot typed in) and shows the verdict: fine, recalled, expired, quarantined, broken cold chain or unknown lot. Takes `?code=` so a QR can open it. No menu, no key |
+| Verify | `/verificar` | **Public, for patients.** Scans the box's DataMatrix with the camera (or takes GTIN and lot typed in) and shows the verdict: fine, recalled, expired, quarantined, broken cold chain or unknown lot. Takes `?code=` so a QR can open it. No menu, no key. A batch record links to it with "Ver como paciente" |
 
 The search box in the top bar finds batches by product, lot number, GTIN or ID from any screen.
 

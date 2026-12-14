@@ -19,7 +19,7 @@ con la identidad de la organización que corresponde (el dueño del lote, quien 
 | Cargamentos | `/cargo/:cargoId?` | Armar un cargamento con varios lotes, despacharlo, recibirlo o disolverlo |
 | Cadena de frío | `/coldchain/:cargoId?` | Veredicto de la valija IoT, última lectura, eventos y prueba de Merkle de cada lectura; configuración del operador |
 | Avisos | `/notifications` | Lo que cada org tiene que atender: retiros, cadena de frío rota, lotes en cuarentena, envíos en camino. Filtra por organización y por críticos, y se actualiza sola cada 15 s |
-| Verificar | `/verificar` | **Pública, para el paciente.** Escanea el DataMatrix de la caja con la cámara (o se cargan GTIN y lote a mano) y muestra el veredicto: en regla, retirado, vencido, en cuarentena, cadena de frío rota o lote desconocido. Acepta `?code=` para abrirla desde un QR. Sin menú ni clave |
+| Verificar | `/verificar` | **Pública, para el paciente.** Escanea el DataMatrix de la caja con la cámara (o se cargan GTIN y lote a mano) y muestra el veredicto: en regla, retirado, vencido, en cuarentena, cadena de frío rota o lote desconocido. Acepta `?code=` para abrirla desde un QR. Sin menú ni clave. Desde la ficha de un lote, «Ver como paciente» la abre con ese lote |
 
 El buscador de la barra superior encuentra lotes por producto, número de lote, GTIN o ID desde cualquier pantalla.
 

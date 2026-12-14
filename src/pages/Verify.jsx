@@ -212,8 +212,9 @@ export default function Verify() {
         <Box sx={{ minHeight: "100vh", bgcolor: "background.default" }}>
             <Container maxWidth="sm" sx={{ py: { xs: 3, sm: 5 } }}>
                 <Stack direction="row" spacing={1.25} sx={{ alignItems: "center", mb: 3 }}>
-                    <Box component="svg" viewBox="0 0 32 32" aria-hidden sx={{ width: 30, height: 30 }}>
-                        <rect width="32" height="32" rx="6" fill="currentColor" style={{ color: "var(--brand)" }} />
+                    {/* Fuera del Layout no hay --brand: el color sale del tema. */}
+                    <Box component="svg" viewBox="0 0 32 32" aria-hidden sx={{ width: 30, height: 30, color: "primary.main" }}>
+                        <rect width="32" height="32" rx="6" fill="currentColor" />
                         <path d="M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z" fill="#fff" />
                     </Box>
                     <Typography component="span" sx={{ fontFamily: (t) => t.typography.h6.fontFamily, fontWeight: 600, fontSize: "1.2rem" }}>
